@@ -1,6 +1,6 @@
 // ================= KONFIGURASI =================
 const ADMIN_PIN = "1234"; // GANTI PIN LO DI SINI
-const VPS_API_URL = "https://ends-richard-intensive-elite.trycloudflare.com/api/attack"; // Link API HP Kedua Lo
+const VPS_API_URL = "https://standards-pressed-lived-lbs.trycloudflare.com"; // Link API HP Kedua Lo
 const SECRET_KEY = "ollie_gacor_123"; 
 // ===============================================
 
