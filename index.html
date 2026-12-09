@@ -10,7 +10,6 @@
 </head>
 <body>
 
-    <!-- LAYAR LOGIN ADMIN -->
     <div id="login-overlay" class="login-overlay">
         <div class="login-box">
             <div class="login-icon"><i class="fa-solid fa-shield-halved" style="color: #10B981;"></i></div>
@@ -22,7 +21,6 @@
         </div>
     </div>
 
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="logo"><i class="fa-solid fa-k" style="color: #10B981;"></i> Dasbor<span>C2</span></div>
@@ -37,6 +35,7 @@
                 <span class="menu-title">ATTACK TOOLS</span>
                 <a href="#" class="menu-item"><i class="fa-solid fa-skull"></i> DDoS Panel</a>
                 <a href="#" class="menu-item"><i class="fa-solid fa-bomb"></i> Spam OTP</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-magnifying-glass-location"></i> Target Scanner</a>
             </div>
             <div class="menu-group">
                 <span class="menu-title">SETTINGS</span>
@@ -45,7 +44,6 @@
         </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
         <header class="topbar">
             <button class="hamburger" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
@@ -59,6 +57,15 @@
             <div class="welcome-text">
                 <h1>Command Center</h1>
                 <p>System online. Awaiting orders, Owner.</p>
+            </div>
+
+            <!-- SCANNER PANEL -->
+            <div class="panel-card" style="margin-bottom: 20px;">
+                <div class="panel-header"><h3><i class="fa-solid fa-magnifying-glass-location" style="color: #3b82f6;"></i> Target Scanner</h3></div>
+                <div class="panel-body">
+                    <div class="input-group"><label>Target Domain / URL</label><input type="text" id="scan-url" placeholder="example.com"></div>
+                    <button class="action-btn blue" onclick="scanTarget()">SCAN IP & STATUS</button>
+                </div>
             </div>
 
             <div class="grid-panels">
@@ -86,7 +93,6 @@
                 </div>
             </div>
 
-            <!-- CONSOLE LOG -->
             <div class="console-box">
                 <div class="console-header">
                     <span><i class="fa-solid fa-terminal"></i> System Output</span>
