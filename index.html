@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CyberC2 - Attack Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- LAYAR LOGIN ADMIN -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-box">
+            <div class="login-icon"><i class="fa-solid fa-shield-halved" style="color: #10B981;"></i></div>
+            <h2>ADMIN ACCESS</h2>
+            <p>Masukkan PIN untuk membuka Command Center</p>
+            <input type="password" id="admin-pin" placeholder="••••" maxlength="6">
+            <button onclick="verifyPin()">LOGIN</button>
+            <span id="login-error" style="color: #ef4444; display: none; margin-top: 10px; font-size: 0.8rem;">PIN Salah! Akses Ditolak.</span>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo"><i class="fa-solid fa-k" style="color: #10B981;"></i> Dasbor<span>C2</span></div>
+            <button class="close-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sidebar-scroll">
+            <div class="menu-group">
+                <span class="menu-title">WORKSPACE</span>
+                <a href="#" class="menu-item active"><i class="fa-solid fa-border-all"></i> Ringkasan</a>
+            </div>
+            <div class="menu-group">
+                <span class="menu-title">ATTACK TOOLS</span>
+                <a href="#" class="menu-item"><i class="fa-solid fa-skull"></i> DDoS Panel</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-bomb"></i> Spam OTP</a>
+            </div>
+            <div class="menu-group">
+                <span class="menu-title">SETTINGS</span>
+                <a href="#" class="menu-item" onclick="logoutAdmin()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <header class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+            <div class="topbar-right">
+                <span class="user-id"><i class="fa-solid fa-id-badge"></i> Owner</span>
+                <div class="avatar"></div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div class="welcome-text">
+                <h1>Command Center</h1>
+                <p>System online. Awaiting orders, Owner.</p>
+            </div>
+
+            <div class="grid-panels">
+                <!-- PANEL DDOS -->
+                <div class="panel-card">
+                    <div class="panel-header"><h3><i class="fa-solid fa-skull" style="color: #ff4444;"></i> DDoS Launch</h3></div>
+                    <div class="panel-body">
+                        <div class="input-group"><label>Target URL</label><input type="text" id="ddos-url" placeholder="http://target.com"></div>
+                        <div class="row">
+                            <div class="input-group half"><label>Threads</label><input type="number" id="ddos-threads" value="500"></div>
+                            <div class="input-group half"><label>Durasi (s)</label><input type="number" id="ddos-time" value="60"></div>
+                        </div>
+                        <button class="action-btn red" onclick="runDDoS()">LAUNCH ATTACK</button>
+                    </div>
+                </div>
+
+                <!-- PANEL SPAM OTP -->
+                <div class="panel-card">
+                    <div class="panel-header"><h3><i class="fa-solid fa-bomb" style="color: #a855f7;"></i> Spam OTP</h3></div>
+                    <div class="panel-body">
+                        <div class="input-group"><label>Nomor Target</label><input type="tel" id="otp-phone" placeholder="08xxxxxxxxxx"></div>
+                        <div class="input-group"><label>Jumlah Spam</label><input type="number" id="otp-count" value="10"></div>
+                        <button class="action-btn purple" onclick="runOTP()">START SPAM</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONSOLE LOG -->
+            <div class="console-box">
+                <div class="console-header">
+                    <span><i class="fa-solid fa-terminal"></i> System Output</span>
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                </div>
+                <div class="console-body" id="console-log">
+                    <p>> Initializing CyberC2 Core...</p>
+                    <p>> Awaiting Admin Authentication.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
